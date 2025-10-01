@@ -1,0 +1,850 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Guide AWS CLF-C02 - Version Complète</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        .nav-icon {
+            font-weight: bold;
+            margin-right: 0.5rem;
+            color: #3b82f6;
+        }
+
+        .section-icon {
+            font-weight: bold;
+            margin-right: 0.5rem;
+            font-size: 1.1em;
+        }
+
+        .nav-link:hover .nav-icon {
+            color: #1d4ed8;
+        }
+    </style>
+</head>
+
+<body class="bg-gray-50 text-gray-800 font-sans">
+
+    <header class="bg-blue-600 text-white p-6 shadow-md">
+        <h1 class="text-3xl font-bold text-center">Guide AWS CLF-C02 - Version Complète</h1>
+        <p class="text-center mt-2">Tous les services et concepts du document source</p>
+    </header>
+
+    <!-- Navigation -->
+    <nav class="bg-blue-500 text-white p-4 sticky top-0 z-10">
+        <div class="container mx-auto">
+            <ul class="flex flex-wrap justify-center space-x-4 text-sm">
+                <li><a href="#introduction" class="nav-link hover:underline"><span class="nav-icon">▶</span>Introduction</a></li>
+                <li><a href="#concepts" class="nav-link hover:underline"><span class="nav-icon">◆</span>Concepts</a></li>
+                <li><a href="#services-analytique" class="nav-link hover:underline"><span class="nav-icon">▲</span>Analytique</a></li>
+                <li><a href="#services-calcul" class="nav-link hover:underline"><span class="nav-icon">●</span>Calcul</a></li>
+                <li><a href="#services-stockage" class="nav-link hover:underline"><span class="nav-icon">■</span>Stockage</a></li>
+                <li><a href="#services-securite" class="nav-link hover:underline"><span class="nav-icon">♦</span>Sécurité</a></li>
+                <li><a href="#services-ml" class="nav-link hover:underline"><span class="nav-icon">◉</span>ML</a></li>
+                <li><a href="#hors-champ" class="nav-link hover:underline"><span class="nav-icon">✕</span>Hors Champ</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main class="p-6 space-y-10">
+
+        <!-- Introduction officielle -->
+        <section id="introduction" class="bg-white p-6 rounded-lg shadow-md">
+            <h2 class="text-2xl font-bold mb-4 text-gray-800">Introduction à l'examen AWS CLF-C02</h2>
+
+            <div class="prose max-w-none text-gray-700 space-y-4">
+                <p>
+                    L'examen <strong>AWS Certified Cloud Practitioner (CLF-C02)</strong> est destiné aux personnes qui peuvent démontrer efficacement une connaissance globale du Cloud AWS, indépendamment d'un rôle professionnel scifique.
+                </p>
+
+                <div class="bg-blue-50 p-4 rounded-lg">
+                    <h3 class="font-bold text-blue-800 mb-2">L'examen valide la capacité à :</h3>
+                    <ul class="list-disc list-inside text-blue-700 space-y-1">
+                        <li>Expliquer la valeur du Cloud AWS</li>
+                        <li>Comprendre et expliquer le modèle de responsabilité partagée AWS</li>
+                        <li>Comprendre le cadre AWS Well-Architected</li>
+                        <li>Comprendre les bonnes pratiques en matière de sécurité</li>
+                        <li>Comprendre les coûts, les aspects économiques et les pratiques de facturation du Cloud AWS</li>
+                        <li>Décrire et positionner les principaux services AWS (calcul, réseau, base de données, stockage)</li>
+                        <li>Identifier les services AWS pour les cas d'utilisation courants</li>
+                    </ul>
+                </div>
+
+                <div class="grid md:grid-cols-2 gap-6 mt-6">
+                    <div class="bg-green-50 p-4 rounded-lg">
+                        <h3 class="font-bold text-green-800 mb-2"><span class="section-icon text-green-600">▶</span>Candidat cible</h3>
+                        <p class="text-green-700 text-sm">
+                            Jusqu'à 6 mois d'expérience en conception, mise en œuvre et/ou opérations du Cloud AWS.
+                            Peut être aux premiers stades de sa carrière dans le Cloud AWS.
+                        </p>
+                    </div>
+
+                    <div class="bg-yellow-50 p-4 rounded-lg">
+                        <h3 class="font-bold text-yellow-800 mb-2"><span class="section-icon text-yellow-600">▲</span>Format de l'examen</h3>
+                        <ul class="text-yellow-700 text-sm space-y-1">
+                            <li>• <strong>50 questions</strong> notées + 15 non notées</li>
+                            <li>• <strong>Score :</strong> 100-1000 (minimum 700)</li>
+                            <li>• <strong>Types :</strong> Choix multiple et réponse multiple</li>
+                            <li>• <strong>Durée :</strong> 90 minutes</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="bg-red-50 p-4 rounded-lg">
+                    <h3 class="font-bold text-red-800 mb-2"><span class="section-icon text-red-600">✕</span>Hors du champ d'application</h3>
+                    <p class="text-red-700 text-sm mb-2">Les tâches suivantes ne sont PAS requises :</p>
+                    <ul class="list-disc list-inside text-red-700 text-sm space-y-1">
+                        <li>Codage</li>
+                        <li>Conception d'architectures cloud</li>
+                        <li>Résolution des problèmes</li>
+                        <li>Implémentation</li>
+                        <li>Tests de charge et de performance</li>
+                    </ul>
+                </div>
+
+                <div class="bg-purple-50 p-4 rounded-lg">
+                    <h3 class="font-bold text-purple-800 mb-2"><span class="section-icon text-purple-600">■</span>Répartition des domaines</h3>
+                    <div class="grid grid-cols-2 gap-4 text-sm">
+                        <div>
+                            <div class="flex justify-between">
+                                <span class="text-purple-700">Domaine 1 : Concepts du cloud</span>
+                                <span class="font-bold text-purple-800">24%</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-purple-700">Domaine 2 : Sécurité et conformité</span>
+                                <span class="font-bold text-purple-800">30%</span>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between">
+                                <span class="text-purple-700">Domaine 3 : Technologie et services</span>
+                                <span class="font-bold text-purple-800">34%</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-purple-700">Domaine 4 : Facturation et support</span>
+                                <span class="font-bold text-purple-800">12%</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-gray-50 p-4 rounded-lg text-center">
+                    <p class="text-gray-600 text-sm mb-2">▶ Ressources officielles :</p>
+                    <a href="https://aws.amazon.com/fr/certification/certified-cloud-practitioner/" target="_blank" class="inline-block bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700 transition-colors">
+                        Guide officiel et planification d'examen
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Guide d'utilisation -->
+        <section class="bg-gradient-to-r from-blue-50 to-indigo-50 p-6 rounded-lg shadow-md">
+            <h2 class="text-2xl font-bold mb-4 text-indigo-800"><span class="section-icon text-indigo-600">▶</span>Comment utiliser ce guide</h2>h2&gt;
+            <div class="grid md:grid-cols-3 gap-4">
+                <div class="bg-white p-4 rounded-lg">
+                    <h3 class="font-bold text-blue-700 mb-2"><span class="section-icon text-blue-600">◆</span>Structure</h3>
+                    <ul class="text-sm text-gray-600 space-y-1">
+                        <li>• Technologies et concepts fondamentaux</li>
+                        <li>• Services AWS par catégories</li>
+                        <li>• Exemples pratiques pour chaque service</li>
+                        <li>• Services hors champ clairement identifiés</li>
+                    </ul>
+                </div>
+                <div class="bg-white p-4 rounded-lg">
+                    <h3 class="font-bold text-green-700 mb-2"><span class="section-icon text-green-600">●</span>Codes couleurs</h3>
+                    <ul class="text-sm text-gray-600 space-y-1">
+                        <li>• <span class="text-blue-600">Bleu</span> : Concepts fondamentaux</li>
+                        <li>• <span class="text-green-600">Vert</span> : Services analytique</li>
+                        <li>• <span class="text-purple-600">Violet</span> : Services calcul</li>
+                        <li>• <span class="text-orange-600">Orange</span> : Services stockage</li>
+                        <li>• <span class="text-red-600">Rouge</span> : Services sécurité</li>
+                        <li>• <span class="text-indigo-600">Indigo</span> : Machine Learning</li>
+                    </ul>
+                </div>
+                <div class="bg-white p-4 rounded-lg">
+                    <h3 class="font-bold text-purple-700 mb-2"><span class="section-icon text-purple-600">▲</span>Conseils d'étude</h3>
+                    <ul class="text-sm text-gray-600 space-y-1">
+                        <li>• Associez chaque service à un cas d'usage</li>
+                        <li>• Mémorisez les acronymes</li>
+                        <li>• Pratiquez avec des questions blanches</li>
+                        <li>• Explorez la console AWS</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Tableau 1 : Technologies et concepts COMPLET -->
+        <section id="concepts">
+            <h2 class="text-2xl font-bold mb-4 text-blue-700">Technologies et concepts</h2>
+            <div class="overflow-x-auto">
+                <table class="min-w-full border border-gray-300 shadow-md rounded-lg overflow-hidden">
+                    <thead class="bg-blue-200">
+                        <tr class="text-left">
+                            <th class="p-3 font-bold border-b">Concept / Technologie</th>
+                            <th class="p-3 font-bold border-b">Essentiel à connaître pour CLF-C02</th>
+                            <th class="p-3 font-bold border-b">Notes / Astuces</th>
+                            <th class="p-3 font-bold border-b">Scénario pratique / Exemple</th>
+                        </tr>
+                    </thead>
+                    <tbody class="bg-white">
+                        <tr class="hover:bg-blue-50">
+                            <td class="p-3 font-semibold border-b">API</td>
+                            <td class="p-3 border-b">Interfaces pour accéder aux services AWS. Comprendre le rôle des API dans l'automatisation et les intégrations.</td>
+                            <td class="p-3 border-b">Ex : API Gateway, appels REST/HTTP pour Lambda ou EC2.</td>
+                            <td class="p-3 border-b">Déployer une Lambda qui s'active via un appel API REST pour traiter un fichier S3.</td>
+                        </tr>
+                        <tr class="hover:bg-blue-50">
+                            <td class="p-3 font-semibold border-b">Avantages de la migration vers le Cloud AWS</td>
+                            <td class="p-3 border-b">Rapidité, élasticité, coûts optimisés, sécurité, agilité et haute disponibilité.</td>
+                            <td class="p-3 border-b">Relier chaque avantage à un exemple concret.</td>
+                            <td class="p-3 border-b">Une startup migre son site web vers EC2 pour gérer un pic de trafic sans surcoût.</td>
+                        </tr>
+                        <tr class="hover:bg-blue-50">
+                            <td class="p-3 font-semibold border-b">Framework d'adoption du Cloud AWS (AWS CAF)</td>
+                            <td class="p-3 border-b">Composants : Business, People, Governance, Platform, Security, Operations. Identifier comment CAF aide à planifier la migration.</td>
+                            <td class="p-3 border-b">CAF = outil de planification stratégique.</td>
+                            <td class="p-3 border-b">Utiliser CAF pour évaluer les risques métier avant de migrer une application critique.</td>
+                        </tr>
+                        <tr class="hover:bg-blue-50">
+                            <td class="p-3 font-semibold border-b">Conformité AWS</td>
+                            <td class="p-3 border-b">Connaître AWS Artifact, certifications ISO, GDPR, HIPAA.</td>
+                            <td class="p-3 border-b">Comprendre que AWS fournit les preuves, le client reste responsable de sa conformité.</td>
+                            <td class="p-3 border-b">Vérifier sur Artifact que votre région AWS respecte GDPR avant de stocker des données clients.</td>
+                        </tr>
+                        <tr class="hover:bg-blue-50">
+                            <td class="p-3 font-semibold border-b">Calcul</td>
+                            <td class="p-3 border-b">Services : EC2, Lambda, Lightsail, Elastic Beanstalk. Différences On-Demand, RI, Spot, Savings Plans.</td>
+                            <td class="p-3 border-b">Tableau comparatif coût / flexibilité / SLA utile.</td>
+                            <td class="p-3 border-b">Choisir une instance Spot pour un batch de calcul non critique et économique.</td>
+                        </tr>
+                        <tr class="hover:bg-blue-50">
+                            <td class="p-3 font-semibold border-b">Gestion des coûts</td>
+                            <td class="p-3 border-b">AWS Budgets, Cost Explorer, Calculateur de prix, facturation consolidée, balises d'allocation.</td>
+                            <td class="p-3 border-b">Vérifier comment les coûts peuvent être suivis et optimisés.</td>
+                            <td class="p-3 border-b">Créer un budget pour suivre les coûts mensuels d'une application web et déclencher des alertes.</td>
+                        </tr>
+                        <tr class="hover:bg-blue-50">
+                            <td class="p-3 font-semibold border-b">Bases de données</td>
+                            <td class="p-3 border-b">RDS, DynamoDB, Redshift, ElastiCache. Savoir SQL vs NoSQL et usage typique.</td>
+                            <td class="p-3 border-b">Comprendre concepts HA, snapshots, scaling.</td>
+                            <td class="p-3 border-b">Déployer une base RDS MySQL avec Multi-AZ pour assurer la haute disponibilité.</td>
+                        </tr>
+                        <tr class="hover:bg-blue-50">
+                            <td class="p-3 font-semibold border-b">Types d'instances Amazon EC2</td>
+                            <td class="p-3 border-b">On-Demand, Reserved, Spot, Savings Plans, Dedicated. Connaître avantages et cas d'usage.</td>
+                            <td class="p-3 border-b">Inclure exemples de coût et flexibilité.</td>
+                            <td class="p-3 border-b">Utiliser une instance Reserved pour une application critique 24/7 pour réduire le coût.</td>
+                        </tr>
+                        <tr class="hover:bg-blue-50">
+                            <td class="p-3 font-semibold border-b">Infrastructure globale AWS</td>
+                            <td class="p-3 border-b">Régions et AZ, rôle de la redondance et résilience.</td>
+                            <td class="p-3 border-b">Ex : déploiement multi-AZ pour HA.</td>
+                            <td class="p-3 border-b">Déployer un site web sur deux AZ pour éviter toute interruption en cas de panne d'une zone.</td>
+                        </tr>
+                        <tr class="hover:bg-blue-50">
+                            <td class="p-3 font-semibold border-b">Infrastructure as code (IaC)</td>
+                            <td class="p-3 border-b">AWS CloudFormation, Terraform. Automatisation du déploiement.</td>
+                            <td class="p-3 border-b">CLF-C02 : comprendre concept, pas implémentation détaillée.</td>
+                            <td class="p-3 border-b">Décrire comment un template CloudFormation permet de recréer un environnement identique dans plusieurs régions.</td>
+                        </tr>
+                        <tr class="hover:bg-blue-50">
+                            <td class="p-3 font-semibold border-b">AWS Knowledge Center</td>
+                            <td class="p-3 border-b">Base de connaissances AWS. Où chercher réponses officielles.</td>
+                            <td class="p-3 border-b">Inclure aussi AWS re:Post et blogs officiels.</td>
+                            <td class="p-3 border-b">Rechercher comment résoudre un problème de connexion EC2 avec S3.</td>
+                        </tr>
+                        <tr class="hover:bg-blue-50">
+                            <td class="p-3 font-semibold border-b">Machine learning</td>
+                            <td class="p-3 border-b">Services ML simplifiés : SageMaker, Comprehend, Rekognition.</td>
+                            <td class="p-3 border-b">CLF-C02 : concepts, pas codage.</td>
+                            <td class="p-3 border-b">Utiliser Rekognition pour analyser automatiquement des images téléchargées dans S3.</td>
+                        </tr>
+                        <tr class="hover:bg-blue-50">
+                            <td class="p-3 font-semibold border-b">Management et gouvernance</td>
+                            <td class="p-3 border-b">AWS Organizations, IAM, Trusted Advisor, CloudWatch, CloudTrail, Config.</td>
+                            <td class="p-3 border-b">Contrôle des accès, surveillance, optimisation des coûts.</td>
+                            <td class="p-3 border-b">Créer des comptes séparés pour dev/prod et appliquer des balises pour suivre les coûts par équipe.</td>
+                        </tr>
+                        <tr class="hover:bg-blue-50">
+                            <td class="p-3 font-semibold border-b">Migration et transfert de données</td>
+                            <td class="p-3 border-b">AWS Snowball, AWS DataSync, S3 Transfer Acceleration.</td>
+                            <td class="p-3 border-b">Cas d'usage selon volume et urgence.</td>
+                            <td class="p-3 border-b">Migrer 50 To de données depuis un data center vers S3 avec Snowball.</td>
+                        </tr>
+                        <tr class="hover:bg-blue-50">
+                            <td class="p-3 font-semibold border-b">Services réseau</td>
+                            <td class="p-3 border-b">VPC, Route 53, CloudFront, Direct Connect. Comprendre rôle de chaque service.</td>
+                            <td class="p-3 border-b">Concepts : sous-réseaux, sécurité, diffusion globale.</td>
+                            <td class="p-3 border-b">Configurer un CloudFront pour distribuer un site web à faible latence aux utilisateurs mondiaux.</td>
+                        </tr>
+                        <tr class="hover:bg-blue-50">
+                            <td class="p-3 font-semibold border-b">Réseau de partenaires AWS (APN)</td>
+                            <td class="p-3 border-b">Types : Consulting Partners, Technology Partners. Avantages : formation, certifications, remises.</td>
+                            <td class="p-3 border-b">Connaître rôle et valeur pour les entreprises.</td>
+                            <td class="p-3 border-b">Engager un partenaire APN pour optimiser l'architecture cloud d'une PME.</td>
+                        </tr>
+                        <tr class="hover:bg-blue-50">
+                            <td class="p-3 font-semibold border-b">Recommandations AWS</td>
+                            <td class="p-3 border-b">Trusted Advisor : optimisation coûts, sécurité, performance, tolérance aux pannes.</td>
+                            <td class="p-3 border-b">Savoir où les trouver et leur utilité.</td>
+                            <td class="p-3 border-b">Identifier des instances EC2 sous-utilisées et proposer des économies via Trusted Advisor.</td>
+                        </tr>
+                        <tr class="hover:bg-blue-50">
+                            <td class="p-3 font-semibold border-b">Calculateur de prix AWS</td>
+                            <td class="p-3 border-b">Prévoir les coûts selon services et usage.</td>
+                            <td class="p-3 border-b">Important pour les scénarios examen.</td>
+                            <td class="p-3 border-b">Estimer le coût mensuel d'une architecture web multi-AZ avec EC2, RDS et S3.</td>
+                        </tr>
+                        <tr class="hover:bg-blue-50">
+                            <td class="p-3 font-semibold border-b">AWS Professional Services</td>
+                            <td class="p-3 border-b">Conseil stratégique et technique pour migration et optimisation.</td>
+                            <td class="p-3 border-b">Différence avec support standard.</td>
+                            <td class="p-3 border-b">Une entreprise fait appel à AWS Pro Services pour concevoir un plan de migration sécurisé et rentable.</td>
+                        </tr>
+                        <tr class="hover:bg-blue-50">
+                            <td class="p-3 font-semibold border-b">AWS re:Post</td>
+                            <td class="p-3 border-b">Communauté officielle pour poser des questions techniques.</td>
+                            <td class="p-3 border-b">Alternative officielle aux forums externes.</td>
+                            <td class="p-3 border-b">Poser une question sur un problème IAM et obtenir une réponse validée par AWS.</td>
+                        </tr>
+                        <tr class="hover:bg-blue-50">
+                            <td class="p-3 font-semibold border-b">Kits SDK AWS</td>
+                            <td class="p-3 border-b">SDK pour interagir avec services AWS via code.</td>
+                            <td class="p-3 border-b">CLF-C02 : comprendre concept, pas coder.</td>
+                            <td class="p-3 border-b">Décrire comment un développeur peut lancer une instance EC2 via SDK Python (boto3).</td>
+                        </tr>
+                        <tr class="hover:bg-blue-50">
+                            <td class="p-3 font-semibold border-b">Sécurité</td>
+                            <td class="p-3 border-b">Principes de base : chiffrement, IAM, MFA, responsabilité partagée.</td>
+                            <td class="p-3 border-b">Relier aux services : GuardDuty, WAF, Shield.</td>
+                            <td class="p-3 border-b">Activer MFA sur le compte root et configurer GuardDuty pour détecter les anomalies.</td>
+                        </tr>
+                        <tr class="hover:bg-blue-50">
+                            <td class="p-3 font-semibold border-b">Blog sur la sécurité AWS</td>
+                            <td class="p-3 border-b">Ressource officielle pour rester informé sur les nouveautés sécurité.</td>
+                            <td class="p-3 border-b">Exemples pratiques et alertes récentes.</td>
+                            <td class="p-3 border-b">Lire les alertes sur les vulnérabilités et appliquer les correctifs recommandés.</td>
+                        </tr>
+                        <tr class="hover:bg-blue-50">
+                            <td class="p-3 font-semibold border-b">Modèle de responsabilité partagée AWS</td>
+                            <td class="p-3 border-b">AWS gère sécurité du cloud, client gère sécurité dans le cloud.</td>
+                            <td class="p-3 border-b">Savoir exemples selon service : EC2 vs Lambda.</td>
+                            <td class="p-3 border-b">Savoir que pour EC2, le client doit gérer le système d'exploitation et les correctifs.</td>
+                        </tr>
+                        <tr class="hover:bg-blue-50">
+                            <td class="p-3 font-semibold border-b">Solutions Architects AWS</td>
+                            <td class="p-3 border-b">Rôle : aider à concevoir architecture sécurisée, performante et rentable.</td>
+                            <td class="p-3 border-b">CLF-C02 : comprendre rôle, pas implémenter.</td>
+                            <td class="p-3 border-b">Contacter un Solutions Architect pour planifier une architecture haute disponibilité.</td>
+                        </tr>
+                        <tr class="hover:bg-blue-50">
+                            <td class="p-3 font-semibold border-b">Stockage</td>
+                            <td class="p-3 border-b">S3, EBS, EFS, Glacier, Storage Gateway. Comprendre classes, durabilité, coût.</td>
+                            <td class="p-3 border-b">Savoir cas d'usage pour données chaudes/froides.</td>
+                            <td class="p-3 border-b">Stocker les archives légales sur Glacier Deep Archive pour réduire les coûts.</td>
+                        </tr>
+                        <tr class="hover:bg-blue-50">
+                            <td class="p-3 font-semibold border-b">AWS Support Center</td>
+                            <td class="p-3 border-b">Portail pour créer tickets et suivre support.</td>
+                            <td class="p-3 border-b">Différentes options selon plan : Basic, Developer, Business, Enterprise.</td>
+                            <td class="p-3 border-b">Créer un ticket pour résoudre un problème de facturation.</td>
+                        </tr>
+                        <tr class="hover:bg-blue-50">
+                            <td class="p-3 font-semibold border-b">Programmes AWS Support</td>
+                            <td class="p-3 border-b">Plans : Basic, Developer, Business, Enterprise. Connaître niveau d'accès et services inclus.</td>
+                            <td class="p-3 border-b">TAM pour Enterprise, Trusted Advisor complet pour Business+Enterprise.</td>
+                            <td class="p-3 border-b">Comprendre qu'un plan Enterprise donne accès à un Technical Account Manager.</td>
+                        </tr>
+                        <tr class="hover:bg-blue-50">
+                            <td class="p-3 font-semibold border-b">Cadre AWS Well-Architected</td>
+                            <td class="p-3 border-b">6 piliers : Excellence opérationnelle, Sécurité, Fiabilité, Performance, Optimisation coûts, Durabilité.</td>
+                            <td class="p-3 border-b">Utiliser pour analyser ou planifier une architecture.</td>
+                            <td class="p-3 border-b">Vérifier qu'une application web est conforme aux piliers avant la mise en production.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Services Analytique -->
+        <section id="services-analytique">
+            <h2 class="text-2xl font-bold mb-4 text-green-700">Services Analytique</h2>
+            <div class="overflow-x-auto">
+                <table class="min-w-full border border-gray-300 shadow-md rounded-lg overflow-hidden">
+                    <thead class="bg-green-200">
+                        <tr class="text-left">
+                            <th class="p-3 font-bold border-b">Service AWS</th>
+                            <th class="p-3 font-bold border-b">Essentiel à connaître pour CLF-C02</th>
+                            <th class="p-3 font-bold border-b">Exemple / Scénario pratique</th>
+                        </tr>
+                    </thead>
+                    <tbody class="bg-white">
+                        <tr class="hover:bg-green-50">
+                            <td class="p-3 font-semibold border-b">Amazon Athena</td>
+                            <td class="p-3 border-b">Requêtes SQL sur données S3 sans serveur</td>
+                            <td class="p-3 border-b">Interroger un fichier CSV sur S3 pour générer un rapport</td>
+                        </tr>
+                        <tr class="hover:bg-green-50">
+                            <td class="p-3 font-semibold border-b">Amazon EMR</td>
+                            <td class="p-3 border-b">Traitement Big Data avec Hadoop/Spark</td>
+                            <td class="p-3 border-b">Lancer un job Spark sur des logs de serveur</td>
+                        </tr>
+                        <tr class="hover:bg-green-50">
+                            <td class="p-3 font-semibold border-b">AWS Glue</td>
+                            <td class="p-3 border-b">ETL, catalogage de données</td>
+                            <td class="p-3 border-b">Transformer et charger des données CSV dans Redshift</td>
+                        </tr>
+                        <tr class="hover:bg-green-50">
+                            <td class="p-3 font-semibold border-b">Amazon Kinesis</td>
+                            <td class="p-3 border-b">Collecte et traitement de flux de données</td>
+                            <td class="p-3 border-b">Analyser en temps réel les logs d'une application</td>
+                        </tr>
+                        <tr class="hover:bg-green-50">
+                            <td class="p-3 font-semibold border-b">Amazon OpenSearch Service</td>
+                            <td class="p-3 border-b">Recherche et analyse de données</td>
+                            <td class="p-3 border-b">Créer un moteur de recherche pour les logs d'application</td>
+                        </tr>
+                        <tr class="hover:bg-green-50">
+                            <td class="p-3 font-semibold border-b">Amazon QuickSight</td>
+                            <td class="p-3 border-b">BI et visualisation de données</td>
+                            <td class="p-3 border-b">Générer un tableau de bord interactif pour les ventes</td>
+                        </tr>
+                        <tr class="hover:bg-green-50">
+                            <td class="p-3 font-semibold border-b">Amazon Redshift</td>
+                            <td class="p-3 border-b">Entrepôt de données cloud</td>
+                            <td class="p-3 border-b">Stocker et analyser des historiques de données volumineux</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Services Calcul -->
+        <section id="services-calcul">
+            <h2 class="text-2xl font-bold mb-4 text-purple-700">Services Calcul</h2>
+            <div class="overflow-x-auto">
+                <table class="min-w-full border border-gray-300 shadow-md rounded-lg overflow-hidden">
+                    <thead class="bg-purple-200">
+                        <tr class="text-left">
+                            <th class="p-3 font-bold border-b">Service AWS</th>
+                            <th class="p-3 font-bold border-b">Essentiel à connaître pour CLF-C02</th>
+                            <th class="p-3 font-bold border-b">Exemple / Scénario pratique</th>
+                        </tr>
+                    </thead>
+                    <tbody class="bg-white">
+                        <tr class="hover:bg-purple-50">
+                            <td class="p-3 font-semibold border-b">AWS Batch</td>
+                            <td class="p-3 border-b">Jobs de calcul batch</td>
+                            <td class="p-3 border-b">Lancer un traitement massif de données le week-end</td>
+                        </tr>
+                        <tr class="hover:bg-purple-50">
+                            <td class="p-3 font-semibold border-b">Amazon EC2</td>
+                            <td class="p-3 border-b">Instances serveurs flexibles</td>
+                            <td class="p-3 border-b">Héberger un site web ou une application d'entreprise</td>
+                        </tr>
+                        <tr class="hover:bg-purple-50">
+                            <td class="p-3 font-semibold border-b">AWS Elastic Beanstalk</td>
+                            <td class="p-3 border-b">Déploiement d'application PaaS</td>
+                            <td class="p-3 border-b">Déployer une app web automatiquement avec monitoring</td>
+                        </tr>
+                        <tr class="hover:bg-purple-50">
+                            <td class="p-3 font-semibold border-b">AWS Lambda</td>
+                            <td class="p-3 border-b">Exécuter du code sans serveur, facturation à la demande</td>
+                            <td class="p-3 border-b">Déclencher une fonction sur un événement S3 ou API Gateway</td>
+                        </tr>
+                        <tr class="hover:bg-purple-50">
+                            <td class="p-3 font-semibold border-b">Amazon Lightsail</td>
+                            <td class="p-3 border-b">Serveurs simples et packs préconfigurés</td>
+                            <td class="p-3 border-b">Déployer un petit site web ou un blog rapidement</td>
+                        </tr>
+                        <tr class="hover:bg-purple-50">
+                            <td class="p-3 font-semibold border-b">AWS Outposts</td>
+                            <td class="p-3 border-b">Extension AWS on-premises</td>
+                            <td class="p-3 border-b">Déployer une infrastructure AWS locale pour latence faible</td>
+                        </tr>
+                        <tr class="hover:bg-purple-50">
+                            <td class="p-3 font-semibold border-b">AWS Fargate</td>
+                            <td class="p-3 border-b">Exécuter des conteneurs sans gérer de serveur</td>
+                            <td class="p-3 border-b">Déployer un service conteneurisé ECS ou EKS sans provisionner EC2</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Services Stockage -->
+        <section id="services-stockage">
+            <h2 class="text-2xl font-bold mb-4 text-orange-700">Services Stockage</h2>
+            <div class="overflow-x-auto">
+                <table class="min-w-full border border-gray-300 shadow-md rounded-lg overflow-hidden">
+                    <thead class="bg-orange-200">
+                        <tr class="text-left">
+                            <th class="p-3 font-bold border-b">Service AWS</th>
+                            <th class="p-3 font-bold border-b">Essentiel à connaître pour CLF-C02</th>
+                            <th class="p-3 font-bold border-b">Exemple / Scénario pratique</th>
+                        </tr>
+                    </thead>
+                    <tbody class="bg-white">
+                        <tr class="hover:bg-orange-50">
+                            <td class="p-3 font-semibold border-b">AWS Backup</td>
+                            <td class="p-3 border-b">Sauvegarde centralisée des ressources AWS</td>
+                            <td class="p-3 border-b">Sauvegarder automatiquement RDS, EFS, DynamoDB</td>
+                        </tr>
+                        <tr class="hover:bg-orange-50">
+                            <td class="p-3 font-semibold border-b">Amazon EBS</td>
+                            <td class="p-3 border-b">Stockage bloc pour EC2</td>
+                            <td class="p-3 border-b">Disque persistant pour machine virtuelle EC2</td>
+                        </tr>
+                        <tr class="hover:bg-orange-50">
+                            <td class="p-3 font-semibold border-b">Amazon EFS</td>
+                            <td class="p-3 border-b">Stockage fichier partagé</td>
+                            <td class="p-3 border-b">Partager un système de fichiers entre plusieurs EC2</td>
+                        </tr>
+                        <tr class="hover:bg-orange-50">
+                            <td class="p-3 font-semibold border-b">AWS Elastic Disaster Recovery</td>
+                            <td class="p-3 border-b">Réplication des serveurs pour DR</td>
+                            <td class="p-3 border-b">Répliquer un serveur on-premise vers AWS pour reprise après sinistre</td>
+                        </tr>
+                        <tr class="hover:bg-orange-50">
+                            <td class="p-3 font-semibold border-b">Amazon FSx</td>
+                            <td class="p-3 border-b">Systèmes de fichiers managés (Windows / Lustre)</td>
+                            <td class="p-3 border-b">Fournir un partage de fichiers performant pour applications Windows</td>
+                        </tr>
+                        <tr class="hover:bg-orange-50">
+                            <td class="p-3 font-semibold border-b">Amazon S3</td>
+                            <td class="p-3 border-b">Stockage objet scalable</td>
+                            <td class="p-3 border-b">Stocker et récupérer des fichiers et données à l'échelle globale</td>
+                        </tr>
+                        <tr class="hover:bg-orange-50">
+                            <td class="p-3 font-semibold border-b">Amazon S3 Glacier</td>
+                            <td class="p-3 border-b">Archivage longue durée à faible coût</td>
+                            <td class="p-3 border-b">Archiver des données rarement consultées avec faible coût</td>
+                        </tr>
+                        <tr class="hover:bg-orange-50">
+                            <td class="p-3 font-semibold border-b">AWS Storage Gateway</td>
+                            <td class="p-3 border-b">Connecter stockage on-premises à AWS</td>
+                            <td class="p-3 border-b">Synchroniser un NAS local avec S3</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Services Sécurité -->
+        <section id="services-securite">
+            <h2 class="text-2xl font-bold mb-4 text-red-700">Sécurité, identité et conformité</h2>
+            <div class="overflow-x-auto">
+                <table class="min-w-full border border-gray-300 shadow-md rounded-lg overflow-hidden">
+                    <thead class="bg-red-200">
+                        <tr class="text-left">
+                            <th class="p-3 font-bold border-b">Service AWS</th>
+                            <th class="p-3 font-bold border-b">Essentiel à connaître pour CLF-C02</th>
+                            <th class="p-3 font-bold border-b">Exemple / Scénario pratique</th>
+                        </tr>
+                    </thead>
+                    <tbody class="bg-white">
+                        <tr class="hover:bg-red-50">
+                            <td class="p-3 font-semibold border-b">AWS Artifact</td>
+                            <td class="p-3 border-b">Accès aux documents de conformité</td>
+                            <td class="p-3 border-b">Télécharger les rapports ISO, SOC, PCI</td>
+                        </tr>
+                        <tr class="hover:bg-red-50">
+                            <td class="p-3 font-semibold border-b">AWS Audit Manager</td>
+                            <td class="p-3 border-b">Automatisation d'audit</td>
+                            <td class="p-3 border-b">Préparer des audits de sécurité et conformité</td>
+                        </tr>
+                        <tr class="hover:bg-red-50">
+                            <td class="p-3 font-semibold border-b">AWS Certificate Manager (ACM)</td>
+                            <td class="p-3 border-b">Gestion de certificats SSL/TLS</td>
+                            <td class="p-3 border-b">Déployer un certificat sur CloudFront ou ELB</td>
+                        </tr>
+                        <tr class="hover:bg-red-50">
+                            <td class="p-3 font-semibold border-b">AWS CloudHSM</td>
+                            <td class="p-3 border-b">Module HSM pour clé cryptographique</td>
+                            <td class="p-3 border-b">Protéger les clés privées avec hardware</td>
+                        </tr>
+                        <tr class="hover:bg-red-50">
+                            <td class="p-3 font-semibold border-b">Amazon Cognito</td>
+                            <td class="p-3 border-b">Gestion d'identités utilisateurs</td>
+                            <td class="p-3 border-b">Authentifier les utilisateurs dans une application</td>
+                        </tr>
+                        <tr class="hover:bg-red-50">
+                            <td class="p-3 font-semibold border-b">Amazon Detective</td>
+                            <td class="p-3 border-b">Analyse des menaces</td>
+                            <td class="p-3 border-b">Explorer les incidents de sécurité</td>
+                        </tr>
+                        <tr class="hover:bg-red-50">
+                            <td class="p-3 font-semibold border-b">AWS Directory Service</td>
+                            <td class="p-3 border-b">Intégration avec Active Directory</td>
+                            <td class="p-3 border-b">Gérer les utilisateurs et groupes d'entreprise</td>
+                        </tr>
+                        <tr class="hover:bg-red-50">
+                            <td class="p-3 font-semibold border-b">AWS Firewall Manager</td>
+                            <td class="p-3 border-b">Gestion centralisée des règles firewall</td>
+                            <td class="p-3 border-b">Déployer des WAF et protections sur plusieurs comptes</td>
+                        </tr>
+                        <tr class="hover:bg-red-50">
+                            <td class="p-3 font-semibold border-b">Amazon GuardDuty</td>
+                            <td class="p-3 border-b">Détection d'intrusions</td>
+                            <td class="p-3 border-b">Identifier les activités malveillantes dans AWS</td>
+                        </tr>
+                        <tr class="hover:bg-red-50">
+                            <td class="p-3 font-semibold border-b">AWS IAM / IAM Identity Center</td>
+                            <td class="p-3 border-b">Gestion des accès et authentification</td>
+                            <td class="p-3 border-b">Créer utilisateurs, groupes et rôles selon principe du moindre privilège</td>
+                        </tr>
+                        <tr class="hover:bg-red-50">
+                            <td class="p-3 font-semibold border-b">Amazon Inspector</td>
+                            <td class="p-3 border-b">Analyse des vulnérabilités</td>
+                            <td class="p-3 border-b">Scanner EC2 pour détecter failles de sécurité</td>
+                        </tr>
+                        <tr class="hover:bg-red-50">
+                            <td class="p-3 font-semibold border-b">AWS Key Management Service (KMS)</td>
+                            <td class="p-3 border-b">Gestion des clés de chiffrement</td>
+                            <td class="p-3 border-b">Chiffrer des données S3 ou RDS facilement</td>
+                        </tr>
+                        <tr class="hover:bg-red-50">
+                            <td class="p-3 font-semibold border-b">Amazon Macie</td>
+                            <td class="p-3 border-b">Protection des données sensibles</td>
+                            <td class="p-3 border-b">Identifier les fichiers contenant PII dans S3</td>
+                        </tr>
+                        <tr class="hover:bg-red-50">
+                            <td class="p-3 font-semibold border-b">AWS Resource Access Manager (RAM)</td>
+                            <td class="p-3 border-b">Partage de ressources</td>
+                            <td class="p-3 border-b">Partager un VPC ou sous-réseau entre comptes</td>
+                        </tr>
+                        <tr class="hover:bg-red-50">
+                            <td class="p-3 font-semibold border-b">AWS Secrets Manager</td>
+                            <td class="p-3 border-b">Stockage sécurisé de secrets</td>
+                            <td class="p-3 border-b">Gestion des mots de passe et API keys</td>
+                        </tr>
+                        <tr class="hover:bg-red-50">
+                            <td class="p-3 font-semibold border-b">AWS Security Hub</td>
+                            <td class="p-3 border-b">Centre de sécurité centralisé</td>
+                            <td class="p-3 border-b">Suivi des alertes de sécurité et conformité</td>
+                        </tr>
+                        <tr class="hover:bg-red-50">
+                            <td class="p-3 font-semibold border-b">AWS Shield</td>
+                            <td class="p-3 border-b">Protection DDoS</td>
+                            <td class="p-3 border-b">Protection contre attaques DDoS pour site web</td>
+                        </tr>
+                        <tr class="hover:bg-red-50">
+                            <td class="p-3 font-semibold border-b">AWS WAF</td>
+                            <td class="p-3 border-b">Firewall applicatif web</td>
+                            <td class="p-3 border-b">Bloquer trafic malveillant sur CloudFront / ALB</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Services Machine Learning -->
+        <section id="services-ml">
+            <h2 class="text-2xl font-bold mb-4 text-indigo-700">Machine Learning</h2>
+            <div class="overflow-x-auto">
+                <table class="min-w-full border border-gray-300 shadow-md rounded-lg overflow-hidden">
+                    <thead class="bg-indigo-200">
+                        <tr class="text-left">
+                            <th class="p-3 font-bold border-b">Service AWS</th>
+                            <th class="p-3 font-bold border-b">Essentiel à connaître pour CLF-C02</th>
+                            <th class="p-3 font-bold border-b">Exemple / Scénario pratique</th>
+                        </tr>
+                    </thead>
+                    <tbody class="bg-white">
+                        <tr class="hover:bg-indigo-50">
+                            <td class="p-3 font-semibold border-b">Amazon Comprehend</td>
+                            <td class="p-3 border-b">Analyse de texte et NLP</td>
+                            <td class="p-3 border-b">Détecter le sentiment des commentaires clients</td>
+                        </tr>
+                        <tr class="hover:bg-indigo-50">
+                            <td class="p-3 font-semibold border-b">Amazon Kendra</td>
+                            <td class="p-3 border-b">Recherche intelligente</td>
+                            <td class="p-3 border-b">Recherche documentaire intelligente dans l'entreprise</td>
+                        </tr>
+                        <tr class="hover:bg-indigo-50">
+                            <td class="p-3 font-semibold border-b">Amazon Lex</td>
+                            <td class="p-3 border-b">Chatbots conversationnels</td>
+                            <td class="p-3 border-b">Créer un chatbot pour support client</td>
+                        </tr>
+                        <tr class="hover:bg-indigo-50">
+                            <td class="p-3 font-semibold border-b">Amazon Polly</td>
+                            <td class="p-3 border-b">Synthèse vocale</td>
+                            <td class="p-3 border-b">Convertir du texte en voix pour une application</td>
+                        </tr>
+                        <tr class="hover:bg-indigo-50">
+                            <td class="p-3 font-semibold border-b">Amazon Rekognition</td>
+                            <td class="p-3 border-b">Analyse d'images et vidéos</td>
+                            <td class="p-3 border-b">Détecter des objets et visages dans des photos</td>
+                        </tr>
+                        <tr class="hover:bg-indigo-50">
+                            <td class="p-3 font-semibold border-b">Amazon SageMaker</td>
+                            <td class="p-3 border-b">Plateforme ML complète</td>
+                            <td class="p-3 border-b">Entraîner et déployer un modèle ML personnalisé</td>
+                        </tr>
+                        <tr class="hover:bg-indigo-50">
+                            <td class="p-3 font-semibold border-b">Amazon Textract</td>
+                            <td class="p-3 border-b">Extraction de texte à partir d'images</td>
+                            <td class="p-3 border-b">Numériser automatiquement des formulaires PDF</td>
+                        </tr>
+                        <tr class="hover:bg-indigo-50">
+                            <td class="p-3 font-semibold border-b">Amazon Transcribe</td>
+                            <td class="p-3 border-b">Reconnaissance vocale</td>
+                            <td class="p-3 border-b">Transcrire des réunions audio en texte</td>
+                        </tr>
+                        <tr class="hover:bg-indigo-50">
+                            <td class="p-3 font-semibold border-b">Amazon Translate</td>
+                            <td class="p-3 border-b">Traduction automatique</td>
+                            <td class="p-3 border-b">Traduire du contenu web ou des emails</td>
+                        </tr>
+                        <tr class="hover:bg-indigo-50">
+                            <td class="p-3 font-semibold border-b">Amazon Fraud Detector</td>
+                            <td class="p-3 border-b">Détection de fraude</td>
+                            <td class="p-3 border-b">Identifier les transactions frauduleuses</td>
+                        </tr>
+                        <tr class="hover:bg-indigo-50">
+                            <td class="p-3 font-semibold border-b">Amazon Lookout for Metrics</td>
+                            <td class="p-3 border-b">Analyse de métriques</td>
+                            <td class="p-3 border-b">Détecter les anomalies dans les métriques business</td>
+                        </tr>
+                        <tr class="hover:bg-indigo-50">
+                            <td class="p-3 font-semibold border-b">Amazon Personalize</td>
+                            <td class="p-3 border-b">Recommandation personnalisée</td>
+                            <td class="p-3 border-b">Recommander du contenu personnalisé aux utilisateurs</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Services hors champ -->
+        <section id="hors-champ">
+            <h2 class="text-2xl font-bold mb-4 text-gray-700">Services AWS hors champ CLF-C02</h2>
+            <div class="overflow-x-auto">
+                <table class="min-w-full border border-gray-300 shadow-md rounded-lg overflow-hidden">
+                    <thead class="bg-gray-200">
+                        <tr class="text-left">
+                            <th class="p-3 font-bold border-b">Catégorie</th>
+                            <th class="p-3 font-bold border-b">Services AWS</th>
+                            <th class="p-3 font-bold border-b">Notes</th>
+                        </tr>
+                    </thead>
+                    <tbody class="bg-white">
+                        <tr class="hover:bg-gray-50">
+                            <td class="p-3 font-semibold border-b">Jeux</td>
+                            <td class="p-3 border-b">Amazon GameLift, Amazon Lumberyard</td>
+                            <td class="p-3 border-b">Hors scope pour CLF-C02, juste connaître le rôle global</td>
+                        </tr>
+                        <tr class="hover:bg-gray-50">
+                            <td class="p-3 font-semibold border-b">IoT avancé</td>
+                            <td class="p-3 border-b">AWS IoT Device Defender, AWS IoT Greengrass, Amazon Monitron</td>
+                            <td class="p-3 border-b">Hors scope pour l'examen pratique</td>
+                        </tr>
+                        <tr class="hover:bg-gray-50">
+                            <td class="p-3 font-semibold border-b">Services multimédia</td>
+                            <td class="p-3 border-b">AWS Elemental MediaLive, MediaConvert, MediaStore, MediaTailor, Amazon IVS</td>
+                            <td class="p-3 border-b">Hors scope pour CLF-C02</td>
+                        </tr>
+                        <tr class="hover:bg-gray-50">
+                            <td class="p-3 font-semibold border-b">Robotique</td>
+                            <td class="p-3 border-b">AWS RoboMaker</td>
+                            <td class="p-3 border-b">Hors scope</td>
+                        </tr>
+                        <tr class="hover:bg-gray-50">
+                            <td class="p-3 font-semibold border-b">Outils dev avancés</td>
+                            <td class="p-3 border-b">AWS CodeArtifact, Amazon CodeGuru, AWS Device Farm, AWS CloudShell</td>
+                            <td class="p-3 border-b">Hors scope pour l'examen</td>
+                        </tr>
+                        <tr class="hover:bg-gray-50">
+                            <td class="p-3 font-semibold border-b">Analytique avancée</td>
+                            <td class="p-3 border-b">Amazon AppFlow, AWS Clean Rooms, AWS Data Exchange, Amazon DataZone</td>
+                            <td class="p-3 border-b">Services spécialisés hors scope</td>
+                        </tr>
+                        <tr class="hover:bg-gray-50">
+                            <td class="p-3 font-semibold border-b">Applications métier spécialisées</td>
+                            <td class="p-3 border-b">Amazon WorkDocs, Amazon WorkMail</td>
+                            <td class="p-3 border-b">Outils collaboration, non requis pour l'examen</td>
+                        </tr>
+                        <tr class="hover:bg-gray-50">
+                            <td class="p-3 font-semibold border-b">Calcul avancé</td>
+                            <td class="p-3 border-b">AWS App Runner, AWS Copilot, AWS Wavelength</td>
+                            <td class="p-3 border-b">Hors scope pour l'examen CLF-C02</td>
+                        </tr>
+                        <tr class="hover:bg-gray-50">
+                            <td class="p-3 font-semibold border-b">Réseau avancé</td>
+                            <td class="p-3 border-b">AWS Cloud Map, AWS Ground Station, Amazon VPC Lattice</td>
+                            <td class="p-3 border-b">Hors scope</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Conseils pour l'examen -->
+        <section class="bg-yellow-50 p-6 rounded-lg shadow-md">
+            <h2 class="text-2xl font-bold mb-4 text-yellow-800"><span class="section-icon text-yellow-600">▲</span>Conseils pour l'examen CLF-C02</h2>
+            <div class="grid md:grid-cols-2 gap-6">
+                <div>
+                    <h3 class="font-bold text-yellow-700 mb-2">Priorités d'étude :</h3>
+                    <ul class="list-disc list-inside text-yellow-700 space-y-1">
+                        <li>Services de base : EC2, S3, RDS, VPC, IAM</li>
+                        <li>Modèle de responsabilité partagée</li>
+                        <li>Pricing et facturation AWS</li>
+                        <li>Well-Architected Framework (6 piliers)</li>
+                        <li>Support AWS et plans de support</li>
+                        <li>Services de sécurité : GuardDuty, WAF, Shield</li>
+                        <li>Services ML de base : Rekognition, Polly, Comprehend</li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="font-bold text-yellow-700 mb-2">Stratégies d'apprentissage :</h3>
+                    <ul class="list-disc list-inside text-yellow-700 space-y-1">
+                        <li>Associer chaque service à un cas d'usage concret</li>
+                        <li>Comprendre les différences entre services similaires</li>
+                        <li>Mémoriser les acronymes et abréviations</li>
+                        <li>Pratiquer avec des questions d'examen blanc</li>
+                        <li>Utiliser la console AWS pour explorer</li>
+                        <li>Connaître les limites de chaque service</li>
+                        <li>Comprendre les modèles de pricing</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="mt-6 bg-blue-50 p-4 rounded-lg">
+                <h3 class="font-bold text-blue-800 mb-2">Répartition de l'examen CLF-C02 :</h3>
+                <ul class="list-disc list-inside text-blue-700 space-y-1">
+                    <li><strong>Domaine 1</strong> : Concepts du cloud (24%)</li>
+                    <li><strong>Domaine 2</strong> : Sécurité et conformité (30%)</li>
+                    <li><strong>Domaine 3</strong> : Technologie (34%)</li>
+                    <li><strong>Domaine 4</strong> : Facturation et pricing (12%)</li>
+                </ul>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="bg-gray-200 text-gray-700 p-6 text-center">
+        <p>Guide AWS CLF-C02 Complet | Tous droits réservés © 2025</p>
+        <p class="text-sm mt-2">Version complète avec TOUS les services du document source</p>
+    </footer>
+
+    <script>
+        // Navigation fluide
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+    </script>
+
+</body>
+
+</html>
